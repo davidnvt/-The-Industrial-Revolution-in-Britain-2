@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>The Industrial Revolution in Britain | IELTS Academic Reading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-body: #f0f4fa; --text-primary: #1a2c3e; --b1-color: #e6b422; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.05); --radius-xl: 28px; --radius-lg: 20px; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #eef2f9 0%, #e2eaf5 100%); height: 100vh; overflow: hidden; font-size: 0.7rem; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 58%; background: rgba(255, 255, 255, 0.96); overflow-y: auto; padding: 1.2rem 1.5rem; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; box-shadow: 10px 0 30px -10px rgba(0, 0, 0, 0.08); border-right: 1px solid rgba(0, 0, 0, 0.05); }
+        .quiz-section { width: 42%; background: #f9fbfd; overflow-y: auto; padding: 1.2rem 1.2rem; border-left: 1px solid rgba(0, 0, 0, 0.05); }
+        .reading-section::-webkit-scrollbar, .quiz-section::-webkit-scrollbar { width: 6px; }
+        .reading-section::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        .reading-section::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.3rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.2rem; display: inline-block; width: 100%; text-align: center; }
+        .brand-link { display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; padding: 3px 10px; border-radius: 60px; font-weight: 500; font-size: 0.65rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 0.6rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0.2rem 0 0.6rem; }
+        .legend { display: flex; justify-content: center; gap: 0.6rem; margin: 0 0 0.8rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.3rem 0.5rem; border-radius: 60px; z-index: 20; }
+        .dot { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 0.6rem; padding: 2px 6px; border-radius: 40px; background: white; }
+        .dot span { width: 7px; height: 7px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 6px; padding: 0 2px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 16px; padding: 8px 12px; width: 260px; max-width: 85vw; font-size: 0.65rem; line-height: 1.4; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 3px; font-size: 0.75rem; }
+        .dynamic-tooltip i { font-size: 0.55rem; color: #bfd7e5; display: inline-block; margin-bottom: 3px; }
+        .dynamic-tooltip .synonym { margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 3px; color: #b9e6c9; font-size: 0.6rem; }
+        p { font-family: 'Merriweather', serif; font-size: 0.78rem; line-height: 1.55; color: #1f2f3c; margin-bottom: 0.9rem; text-align: justify; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 1.2rem 0 0.8rem; background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); font-size: 0.65rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 6px 6px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+        .vocab-table td { padding: 6px 6px; border-bottom: 1px solid #eef2f8; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 1px 5px; border-radius: 20px; font-size: 0.55rem; font-weight: 600; margin-left: 4px; }
+
+        /* Styles for the new IELTS quiz (notes + TFNG) */
+        .quiz-card { background: white; border-radius: 18px; margin-bottom: 18px; padding: 0.9rem 1rem; border: 1px solid #eef2f8; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02); }
+        .section-title { font-size: 0.85rem; font-weight: 700; margin: 0 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid var(--b2-color); color: #1f3e48; display: inline-block; }
+        .instruction { background: #f0f6fa; padding: 8px 12px; border-radius: 14px; font-size: 0.65rem; color: #2c4e6e; margin-bottom: 16px; line-height: 1.4; border-left: 3px solid var(--b2-color); }
+        .notes-structure { font-size: 0.72rem; line-height: 1.55; color: #1e2f3c; }
+        .notes-structure h4 { font-size: 0.75rem; font-weight: 700; margin: 10px 0 5px 0; color: #0b3b4f; border-left: 3px solid var(--b2-color); padding-left: 8px; }
+        .notes-structure p { margin-bottom: 6px; }
+        .summary-input { display: inline-block; width: 100px; margin: 0 4px; vertical-align: middle; }
+        .summary-input input { width: 100%; padding: 4px 6px; font-size: 0.7rem; border-radius: 40px; border: 1.5px solid #dce5ec; background: white; text-align: center; font-family: 'Inter', monospace; transition: 0.2s; }
+        .summary-input input:focus { border-color: var(--b2-color); outline: none; box-shadow: 0 0 0 2px rgba(44,156,110,0.2); }
+        .summary-input input:disabled { background: #f4f7fb; color: #6c86a3; }
+        .truefalse-group { margin-bottom: 20px; background: #ffffff; padding: 12px 14px; border-radius: 18px; border: 1px solid #eef2f8; transition: 0.2s; }
+        .tf-question { font-weight: 500; margin-bottom: 10px; font-size: 0.72rem; color: #1e2f3c; line-height: 1.45; }
+        .tf-options { display: flex; gap: 20px; margin-left: 6px; flex-wrap: wrap; }
+        .tf-options label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.68rem; cursor: pointer; font-weight: 500; color: #2c3e50; }
+        .tf-options input { margin: 0; transform: scale(0.85); accent-color: var(--b2-color); }
+        .btn-submit { background: #2c7da0; color: white; border: none; padding: 8px 16px; border-radius: 60px; font-weight: 600; font-size: 0.7rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .btn-submit:hover { background: #1f5e7e; transform: translateY(-1px); }
+        .btn-submit:disabled { background: #b9cfdf; cursor: not-allowed; transform: none; }
+        .score-area { background: linear-gradient(105deg, #1f3e48 0%, #17323b 100%); border-radius: 32px; padding: 5px 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.7rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 3px 10px; cursor: pointer; font-size: 0.6rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); transform: scale(0.96); }
+        .explanation-box { background: #fef8e7; border-radius: 14px; padding: 8px 12px; font-size: 0.62rem; margin-top: 12px; border-left: 4px solid #f4b942; display: none; line-height: 1.45; color: #3a5a78; }
+        .explanation-box.show { display: block; }
+        .word-detail { background: #fff2df; border-radius: 12px; padding: 4px 8px; margin-top: 6px; font-size: 0.6rem; }
+        .quiz-header-brand { background: #eef2f9; border-radius: 32px; padding: 5px 10px; margin-bottom: 14px; text-align: center; font-size: 0.7rem; font-weight: 500; display: inline-block; width: 100%; }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: 50%; border-radius: 0; } body { overflow: auto; height: auto; } .dashboard { height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-industry"></i> The Industrial Revolution in Britain</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fas fa-graduation-cap"></i> Nguyễn Văn Thắng - Academic Hub</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1 (Intermediate)</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2 (Upper-Int)</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1 (Advanced)</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2 (Proficient)</div>
+        </div>
+
+        <!-- READING PASSAGE with all highlighted vocabulary (unchanged) -->
+        <p>The Industrial <span class="v b2" data-word="revolution" data-level="b2">Revolution</span> began in Britain in the mid-1700s and by the 1830s and 1840s had <span class="v b2" data-word="spread" data-level="b2">spread</span> to many other parts of the world, including the United States. In Britain, it was a period when a largely <span class="v b2" data-word="rural" data-level="b2">rural</span>, <span class="v c1" data-word="agrarian" data-level="c1">agrarian</span> society was <span class="v b2" data-word="transformed" data-level="b2">transformed</span> into an <span class="v b2" data-word="industrialised" data-level="b2">industrialised</span>, <span class="v b1" data-word="urban" data-level="b1">urban</span> one. Goods that had once been <span class="v b1" data-word="crafted" data-level="b1">crafted</span> by hand started to be produced in mass quantities by machines in factories, thanks to the <span class="v b2" data-word="invention" data-level="b2">invention</span> of <span class="v b2" data-word="steam power" data-level="b2">steam power</span> and the introduction of new machines and manufacturing <span class="v b2" data-word="techniques" data-level="b2">techniques</span> in <span class="v b2" data-word="textiles" data-level="b2">textiles</span>, iron-making and other industries.</p>
+        <p>The <span class="v b2" data-word="foundations" data-level="b2">foundations</span> of the Industrial Revolution date back to the early 1700s, when the English inventor Thomas Newcomen designed the first modern steam engine. Called the ‘atmospheric steam engine’, Newcomen’s invention was originally used to power machines that pumped water out of mines. In the 1760s, the Scottish engineer James Watt started to <span class="v b2" data-word="adapt" data-level="b2">adapt</span> one of Newcomen’s models, and <span class="v b2" data-word="succeeded" data-level="b2">succeeded</span> in making it far more <span class="v b2" data-word="efficient" data-level="b2">efficient</span>. Watt later worked with the English <span class="v b2" data-word="manufacturer" data-level="b2">manufacturer</span> Matthew Boulton to invent a new <span class="v b2" data-word="steam-powered" data-level="b2">steam-powered</span> engine driven by both the forward and backward strokes of the piston, while the gear mechanism it was connected to produced <span class="v b2" data-word="rotary" data-level="b2">rotary</span> motion. It was a key <span class="v c1" data-word="innovation" data-level="c1">innovation</span> that would allow steam power to spread across British industries.</p>
+        <p>The <span class="v b2" data-word="demand" data-level="b2">demand</span> for coal, which was a <span class="v b2" data-word="relatively" data-level="b2">relatively</span> cheap energy source, grew rapidly during the Industrial Revolution, as it was needed to run not only the factories used to produce manufactured goods, but also <span class="v b2" data-word="steam-powered" data-level="b2">steam-powered</span> transportation. In the early 1800s, the English engineer Richard Trevithick built a <span class="v b2" data-word="steam-powered" data-level="b2">steam-powered</span> <span class="v b2" data-word="locomotive" data-level="b2">locomotive</span>, and by 1830 goods and passengers were being transported between the industrial centres of Manchester and Liverpool. In addition, <span class="v b2" data-word="steam-powered" data-level="b2">steam-powered</span> boats and ships were widely used to carry goods along Britain’s <span class="v b2" data-word="canals" data-level="b2">canals</span> as well as across the Atlantic.</p>
+        <p>Britain had produced <span class="v b2" data-word="textiles" data-level="b2">textiles</span> like wool, linen and cotton for hundreds of years, but prior to the Industrial Revolution, the British textile business was a true ‘<span class="v c1" data-word="cottage industry" data-level="c1">cottage industry</span>’, with the work performed in small workshops or even homes by individual <span class="v b2" data-word="spinners" data-level="b2">spinners</span>, <span class="v b2" data-word="weavers" data-level="b2">weavers</span> and dyers. Starting in the mid-1700s, <span class="v c1" data-word="innovations" data-level="c1">innovations</span> like the <span class="v b2" data-word="spinning jenny" data-level="b2">spinning jenny</span> and the <span class="v b2" data-word="power loom" data-level="b2">power loom</span> made weaving cloth and spinning yarn and thread much easier. With these machines, relatively little <span class="v b2" data-word="labour" data-level="b2">labour</span> was required to produce cloth, and the new, <span class="v b2" data-word="mechanised" data-level="b2">mechanised</span> textile factories that opened around the country were quickly able to meet customer demand for cloth both at home and abroad.</p>
+        <p>The British iron industry also <span class="v b2" data-word="underwent" data-level="b2">underwent</span> major change as it <span class="v b2" data-word="adopted" data-level="b2">adopted</span> new innovations. <span class="v b2" data-word="chief" data-level="b2">chief</span> among the new techniques was the <span class="v b2" data-word="smelting" data-level="b2">smelting</span> of iron ore with coke (a material made by heating coal) instead of the traditional charcoal. This method was cheaper and produced <span class="v b2" data-word="metals" data-level="b2">metals</span> that were of a higher quality, enabling Britain’s iron and steel production to <span class="v b2" data-word="expand" data-level="b2">expand</span> in response to demand created by the Napoleonic Wars (1803–15) and the expansion of the <span class="v b2" data-word="railways" data-level="b2">railways</span> from the 1830s.</p>
+        <p>The latter part of the Industrial Revolution also saw key advances in communication methods, as people increasingly saw the need to communicate efficiently over long distances. In 1837, British inventors William Cooke and Charles Wheatstone <span class="v b2" data-word="patented" data-level="b2">patented</span> the first commercial <span class="v b2" data-word="telegraphy" data-level="b2">telegraphy</span> system. In the 1830s and 1840s, Samuel Morse and other inventors worked on their own versions in the United States. Cooke and Wheatstone’s system was soon used for railway signalling in the UK. As the speed of the new locomotives increased, it was <span class="v b2" data-word="essential" data-level="b2">essential</span> to have a fast and effective means of avoiding <span class="v b2" data-word="collisions" data-level="b2">collisions</span>.</p>
+        <p>The impact of the Industrial Revolution on people’s lives was <span class="v b2" data-word="immense" data-level="b2">immense</span>. Although many people in Britain had begun moving to the cities from rural areas before the Industrial Revolution, this <span class="v b2" data-word="accelerated" data-level="b2">accelerated</span> dramatically with industrialisation, as the rise of large factories turned smaller towns into major cities in just a few decades. This rapid <span class="v b2" data-word="urbanisation" data-level="b2">urbanisation</span> brought significant challenges, as overcrowded cities suffered from <span class="v b2" data-word="pollution" data-level="b2">pollution</span> and <span class="v b2" data-word="inadequate" data-level="b2">inadequate</span> sanitation.</p>
+        <p>Although industrialisation increased the country’s economic output overall and improved the standard of living for the middle and upper classes, many poor people continued to struggle. Factory workers had to work long hours in dangerous conditions for extremely low <span class="v b2" data-word="wages" data-level="b2">wages</span>. These conditions along with the rapid <span class="v b2" data-word="pace" data-level="b2">pace</span> of change <span class="v b2" data-word="fuelled" data-level="b2">fuelled</span> <span class="v b2" data-word="opposition" data-level="b2">opposition</span> to industrialisation. A group of British workers who became known as ‘Luddites’ were British <span class="v b2" data-word="weavers" data-level="b2">weavers</span> and textile workers who <span class="v b2" data-word="objected to" data-level="b2">objected to</span> the increased use of mechanised looms and <span class="v b2" data-word="knitting frames" data-level="b2">knitting frames</span>. Many had spent years learning their <span class="v b2" data-word="craft" data-level="b2">craft</span>, and they feared that unskilled machine operators were <span class="v b2" data-word="robbing" data-level="b2">robbing</span> them of their <span class="v b2" data-word="livelihood" data-level="b2">livelihood</span>. A few <span class="v b2" data-word="desperate" data-level="b2">desperate</span> weavers began breaking into factories and <span class="v b2" data-word="smashing" data-level="b2">smashing</span> textile machines. They called themselves Luddites after Ned Ludd, a young <span class="v b2" data-word="apprentice" data-level="b2">apprentice</span> who was <span class="v b2" data-word="rumoured" data-level="b2">rumoured</span> to have <span class="v b2" data-word="wrecked" data-level="b2">wrecked</span> a textile machine in 1779.</p>
+        <p>The first major <span class="v b2" data-word="instances" data-level="b2">instances</span> of machine breaking took place in 1811 in the city of Nottingham, and the practice soon spread across the country. Machine-breaking Luddites attacked and burned factories, and in some cases they even exchanged gunfire with company guards and soldiers. The workers wanted employers to stop installing new machinery, but the British government responded to the <span class="v b2" data-word="uprisings" data-level="b2">uprisings</span> by making machine-breaking <span class="v c1" data-word="punishable by death" data-level="c1">punishable by death</span>. The <span class="v b2" data-word="unrest" data-level="b2">unrest</span> finally reached its <span class="v b2" data-word="peak" data-level="b2">peak</span> in April 1812, when a few Luddites were shot during an attack on a <span class="v b2" data-word="mill" data-level="b2">mill</span> near Huddersfield. In the days that followed, other Luddites were <span class="v b2" data-word="arrested" data-level="b2">arrested</span>, and dozens were hanged or transported to Australia. By 1813, the Luddite <span class="v b2" data-word="resistance" data-level="b2">resistance</span> <span class="v c1" data-word="had all but vanished" data-level="c1">had all but vanished</span>.</p>
+
+        <table class="vocab-table" id="vocab-table">
+            <thead>
+                <tr><th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></tr>
+            </thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-trophy"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div class="quiz-header-brand">
+            <i class="fas fa-chalkboard-teacher"></i> <strong>Nguyễn Văn Thắng - Academic Hub</strong> — <a href="https://www.facebook.com/nvtielts/" target="_blank">facebook.com/nvtielts</a>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ========== VOCABULARY DATABASE (keep unchanged) ==========
+    const vocabulary = [
+        { w: "revolution", lvl: "b2", en: "a sudden, radical, or complete change", vn: "cuộc cách mạng", syn: "upheaval, transformation", ipa: "/ˌrev.əˈluː.ʃən/" },
+        { w: "spread", lvl: "b2", en: "to extend over a large area", vn: "lan rộng", syn: "disperse, disseminate", ipa: "/spred/" },
+        { w: "textiles", lvl: "b2", en: "woven fabrics or cloth", vn: "hàng dệt may", syn: "fabrics, materials", ipa: "/ˈtek.staɪlz/" },
+        { w: "manufacturer", lvl: "b2", en: "a person or company that makes goods", vn: "nhà sản xuất", syn: "producer, maker", ipa: "/ˌmæn.jəˈfæk.tʃər.ər/" },
+        { w: "underwent", lvl: "b2", en: "experienced or endured", vn: "trải qua", syn: "experienced, endured", ipa: "/ˌʌn.dəˈwent/" },
+        { w: "adopted", lvl: "b2", en: "started to use or follow", vn: "áp dụng", syn: "embraced, implemented", ipa: "/əˈdɒp.tɪd/" },
+        { w: "chief", lvl: "b2", en: "most important", vn: "chính, quan trọng nhất", syn: "principal, main", ipa: "/tʃiːf/" },
+        { w: "metals", lvl: "b2", en: "solid materials typically hard and shiny", vn: "kim loại", syn: "ores, alloys", ipa: "/ˈmet.əlz/" },
+        { w: "railways", lvl: "b2", en: "tracks for trains", vn: "đường sắt", syn: "railroads, train lines", ipa: "/ˈreɪl.weɪz/" },
+        { w: "collisions", lvl: "b2", en: "crashes or accidents", vn: "va chạm", syn: "crashes, impacts", ipa: "/kəˈlɪʒ.ənz/" },
+        { w: "wages", lvl: "b2", en: "regular payment for work", vn: "tiền lương", syn: "pay, salary", ipa: "/ˈweɪ.dʒɪz/" },
+        { w: "opposition", lvl: "b2", en: "resistance or dissent", vn: "sự phản đối", syn: "resistance, hostility", ipa: "/ˌɒp.əˈzɪʃ.ən/" },
+        { w: "weavers", lvl: "b2", en: "people who weave cloth", vn: "thợ dệt", syn: "textile workers", ipa: "/ˈwiː.vəz/" },
+        { w: "objected to", lvl: "b2", en: "expressed disapproval", vn: "phản đối", syn: "protested against, opposed", ipa: "phrase" },
+        { w: "knitting frames", lvl: "b2", en: "machines for knitting", vn: "khung dệt kim", syn: "knitting machines", ipa: "phrase" },
+        { w: "craft", lvl: "b2", en: "a skilled occupation", vn: "nghề thủ công", syn: "trade, skill", ipa: "/krɑːft/" },
+        { w: "robbing", lvl: "b2", en: "taking away unjustly", vn: "cướp đoạt", syn: "stealing, depriving", ipa: "/ˈrɒb.ɪŋ/" },
+        { w: "rural", lvl: "b2", en: "relating to the countryside", vn: "nông thôn", syn: "country, pastoral", ipa: "/ˈrʊər.əl/" },
+        { w: "agrarian", lvl: "c1", en: "relating to farming and land", vn: "thuộc nông nghiệp", syn: "agricultural, farming", ipa: "/əˈɡreə.ri.ən/" },
+        { w: "transformed", lvl: "b2", en: "changed completely", vn: "biến đổi", syn: "converted, revolutionized", ipa: "/trænsˈfɔːmd/" },
+        { w: "industrialised", lvl: "b2", en: "developed industries", vn: "công nghiệp hóa", syn: "manufacturing-based, developed", ipa: "/ɪnˈdʌs.tri.ə.laɪzd/" },
+        { w: "urban", lvl: "b1", en: "relating to a city", vn: "đô thị", syn: "city, municipal", ipa: "/ˈɜː.bən/" },
+        { w: "crafted", lvl: "b1", en: "made skillfully by hand", vn: "chế tác", syn: "handmade, fashioned", ipa: "/ˈkrɑːf.tɪd/" },
+        { w: "invention", lvl: "b2", en: "creation of something new", vn: "phát minh", syn: "innovation, creation", ipa: "/ɪnˈven.ʃən/" },
+        { w: "steam power", lvl: "b2", en: "energy from steam used to drive engines", vn: "năng lượng hơi nước", syn: "steam energy, vapor power", ipa: "phrase" },
+        { w: "techniques", lvl: "b2", en: "methods of doing tasks", vn: "kỹ thuật", syn: "methods, approaches", ipa: "/tekˈniːks/" },
+        { w: "foundations", lvl: "b2", en: "basis or underlying principles", vn: "nền móng", syn: "base, groundwork", ipa: "/faʊnˈdeɪ.ʃənz/" },
+        { w: "adapt", lvl: "b2", en: "modify to suit conditions", vn: "thích nghi, điều chỉnh", syn: "adjust, modify", ipa: "/əˈdæpt/" },
+        { w: "succeeded", lvl: "b2", en: "achieved desired aim", vn: "thành công", syn: "triumphed, prospered", ipa: "/səkˈsiː.dɪd/" },
+        { w: "efficient", lvl: "b2", en: "working productively with minimum waste", vn: "hiệu quả", syn: "effective, competent", ipa: "/ɪˈfɪʃ.ənt/" },
+        { w: "steam-powered", lvl: "b2", en: "operated by steam power", vn: "chạy bằng hơi nước", syn: "steam-driven, vapor-powered", ipa: "phrase" },
+        { w: "rotary", lvl: "b2", en: "turning around an axis", vn: "quay tròn", syn: "revolving, rotational", ipa: "/ˈrəʊ.tər.i/" },
+        { w: "innovation", lvl: "c1", en: "new idea or method", vn: "đổi mới", syn: "novelty, breakthrough", ipa: "/ˌɪn.əˈveɪ.ʃən/" },
+        { w: "demand", lvl: "b2", en: "consumer need or desire", vn: "nhu cầu", syn: "need, requirement", ipa: "/dɪˈmɑːnd/" },
+        { w: "relatively", lvl: "b2", en: "in comparison, moderately", vn: "tương đối", syn: "comparatively, fairly", ipa: "/ˈrel.ə.tɪv.li/" },
+        { w: "locomotive", lvl: "b2", en: "railway engine", vn: "đầu máy xe lửa", syn: "train engine, rail vehicle", ipa: "/ˌləʊ.kəˈməʊ.tɪv/" },
+        { w: "canals", lvl: "b2", en: "man-made waterways for boats", vn: "kênh đào", syn: "waterways, channels", ipa: "/kəˈnælz/" },
+        { w: "spinners", lvl: "b2", en: "people who spin thread or yarn", vn: "thợ kéo sợi", syn: "thread-makers, yarn workers", ipa: "/ˈspɪn.əz/" },
+        { w: "spinning jenny", lvl: "b2", en: "multi-spindle spinning machine", vn: "máy kéo sợi Jenny", syn: "spinning frame", ipa: "phrase" },
+        { w: "power loom", lvl: "b2", en: "mechanized loom for weaving", vn: "máy dệt cơ khí", syn: "mechanical loom", ipa: "phrase" },
+        { w: "cottage industry", lvl: "c1", en: "small-scale production at home", vn: "ngành thủ công gia đình", syn: "home-based business", ipa: "phrase" },
+        { w: "innovations", lvl: "c1", en: "new devices or methods", vn: "cải tiến", syn: "advancements, inventions", ipa: "/ˌɪn.əˈveɪ.ʃənz/" },
+        { w: "labour", lvl: "b2", en: "work or workers", vn: "lao động", syn: "manpower, workforce", ipa: "/ˈleɪ.bər/" },
+        { w: "mechanised", lvl: "b2", en: "operated by machinery", vn: "cơ giới hóa", syn: "automated, motorized", ipa: "/ˈmek.ə.naɪzd/" },
+        { w: "smelting", lvl: "b2", en: "extracting metal from ore", vn: "luyện kim", syn: "melting, refining", ipa: "/ˈsmel.tɪŋ/" },
+        { w: "expand", lvl: "b2", en: "become larger", vn: "mở rộng", syn: "grow, enlarge", ipa: "/ɪkˈspænd/" },
+        { w: "patented", lvl: "b2", en: "obtained exclusive rights to an invention", vn: "được cấp bằng sáng chế", syn: "licensed, copyrighted", ipa: "/ˈpeɪ.tənt.ɪd/" },
+        { w: "telegraphy", lvl: "b2", en: "communication by telegraph", vn: "điện báo", syn: "telecommunication", ipa: "/təˈleɡ.rə.fi/" },
+        { w: "essential", lvl: "b2", en: "absolutely necessary", vn: "thiết yếu", syn: "vital, crucial", ipa: "/ɪˈsen.ʃəl/" },
+        { w: "immense", lvl: "b2", en: "extremely large", vn: "to lớn", syn: "vast, huge", ipa: "/ɪˈmens/" },
+        { w: "accelerated", lvl: "b2", en: "increased in speed", vn: "tăng tốc", syn: "sped up, hastened", ipa: "/əkˈsel.ə.reɪ.tɪd/" },
+        { w: "urbanisation", lvl: "b2", en: "movement of people to cities", vn: "đô thị hóa", syn: "city growth, metropolitanization", ipa: "/ˌɜː.bən.aɪˈzeɪ.ʃən/" },
+        { w: "pollution", lvl: "b2", en: "contamination of environment", vn: "ô nhiễm", syn: "contamination, filth", ipa: "/pəˈluː.ʃən/" },
+        { w: "inadequate", lvl: "b2", en: "not enough or not good enough", vn: "không đầy đủ", syn: "insufficient, lacking", ipa: "/ɪˈnæd.ɪ.kwət/" },
+        { w: "pace", lvl: "b2", en: "speed or rate of progress", vn: "tốc độ", syn: "speed, tempo", ipa: "/peɪs/" },
+        { w: "fuelled", lvl: "b2", en: "provided energy or stimulus", vn: "tiếp nhiên liệu, thúc đẩy", syn: "powered, stimulated", ipa: "/ˈfjuː.əld/" },
+        { w: "desperate", lvl: "b2", en: "feeling hopeless and willing to take risks", vn: "tuyệt vọng", syn: "hopeless, frantic", ipa: "/ˈdes.pər.ət/" },
+        { w: "livelihood", lvl: "b2", en: "means of earning a living", vn: "sinh kế", syn: "income, living", ipa: "/ˈlaɪv.li.hʊd/" },
+        { w: "smashing", lvl: "b2", en: "breaking violently", vn: "đập vỡ", syn: "shattering, crushing", ipa: "/ˈsmæʃ.ɪŋ/" },
+        { w: "apprentice", lvl: "b2", en: "a person learning a trade from a skilled employer", vn: "người học việc", syn: "trainee, novice", ipa: "/əˈpren.tɪs/" },
+        { w: "rumoured", lvl: "b2", en: "spread as a rumor; reported without confirmation", vn: "được đồn đại", syn: "alleged, reported", ipa: "/ˈruː.məd/" },
+        { w: "wrecked", lvl: "b2", en: "destroyed or severely damaged", vn: "phá hủy", syn: "smashed, demolished", ipa: "/rekt/" },
+        { w: "instances", lvl: "b2", en: "examples or occurrences", vn: "trường hợp", syn: "cases, examples", ipa: "/ˈɪn.stəns.ɪz/" },
+        { w: "uprisings", lvl: "b2", en: "rebellions or protests against authority", vn: "cuộc nổi dậy", syn: "revolts, insurrections", ipa: "/ˈʌp.raɪ.zɪŋz/" },
+        { w: "punishable by death", lvl: "c1", en: "subject to the death penalty", vn: "bị phạt tử hình", syn: "capital offense, executable", ipa: "phrase" },
+        { w: "unrest", lvl: "b2", en: "a state of dissatisfaction or disturbance", vn: "bất ổn", syn: "turmoil, agitation", ipa: "/ʌnˈrest/" },
+        { w: "peak", lvl: "b2", en: "the highest point or level", vn: "đỉnh điểm", syn: "summit, climax", ipa: "/piːk/" },
+        { w: "mill", lvl: "b2", en: "a building with machinery for grinding grain or manufacturing", vn: "nhà máy (xay, dệt)", syn: "factory, plant", ipa: "/mɪl/" },
+        { w: "arrested", lvl: "b2", en: "taken into police custody", vn: "bị bắt", syn: "detained, apprehended", ipa: "/əˈres.tɪd/" },
+        { w: "resistance", lvl: "b2", en: "the refusal to accept or comply", vn: "sự kháng cự", syn: "opposition, defiance", ipa: "/rɪˈzɪs.təns/" },
+        { w: "had all but vanished", lvl: "c1", en: "almost completely disappeared", vn: "gần như biến mất hoàn toàn", syn: "nearly gone, virtually extinct", ipa: "phrase" }
+    ];
+
+    // Build vocabulary table (fixed without Chinese characters)
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const badge = `<span class="level-badge" style="background:var(--${item.lvl}-color); color:white;">${item.lvl.toUpperCase()}</span>`;
+        const row = `<tr>
+                        <td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${badge}</td>
+                        <td><i>${item.ipa}</i></td>
+                        <td><b>${item.vn}</b></td>
+                        <td>${item.syn}</td>
+                     </tr>`;
+        tbodyVocab.innerHTML += row;
+    });
+
+    // Tooltip system (unchanged)
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 ${entry.en}<br>🇻🇳 ${entry.vn}<br><div class="synonym">🔁 Synonyms: ${entry.syn}</div>`;
+        return `<b>🔍 ${wordKey}</b><br>Meaning not found.`;
+    }
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div'); div.className = 'dynamic-tooltip'; div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 10, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 10;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        return div;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget; const word = target.getAttribute('data-word');
+        if (!word) return;
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(getTooltipContent(word), target);
+    }
+    function hideTooltip() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        const word = el.getAttribute('data-word');
+        if(word) el.addEventListener('click', (e) => { e.stopPropagation(); window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(word); utterance.lang = 'en-GB'; window.speechSynthesis.speak(utterance); });
+    });
+
+    // ========== IELTS QUIZ (Questions 1-13) from q.html ==========
+    const correctAnswers = {
+        q1: "piston", q2: "coal", q3: "workshops", q4: "labour", q5: "quality", q6: "railways", q7: "sanitation",
+        q8: "NOT GIVEN", q9: "FALSE", q10: "NOT GIVEN", q11: "TRUE", q12: "TRUE", q13: "NOT GIVEN"
+    };
+
+    let userAnswers = { q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"", q8:"", q9:"", q10:"", q11:"", q12:"", q13:"" };
+    let submitted = false;
+
+    function isAnswerCorrect(qId, userVal) {
+        if (!userVal && userVal !== 0) return false;
+        if (qId.startsWith('q') && parseInt(qId.slice(1)) <= 7) return userVal.trim().toLowerCase() === correctAnswers[qId].toLowerCase();
+        return userVal === correctAnswers[qId];
+    }
+
+    function getExplanation(questionNum, qId, userVal, correctVal) {
+        const explanations = {
+            1: "Paragraph 2: 'Watt later worked with Matthew Boulton to invent a new steam engine driven by both the forward and backward strokes of the piston' → Answer: piston.",
+            2: "Paragraph 3: 'The demand for coal, which was a relatively cheap energy source, grew rapidly' → Answer: coal.",
+            3: "Paragraph 4: 'work performed in small workshops or even homes' → Answer: workshops.",
+            4: "Paragraph 4: 'relatively little labour was required to produce cloth' → Answer: labour.",
+            5: "Paragraph 5: 'produced metals that were of a higher quality' → Answer: quality.",
+            6: "Paragraph 5: 'expansion of the railways from the 1830s' → Answer: railways.",
+            7: "Paragraph 7: 'inadequate sanitation' → Answer: sanitation.",
+            8: "Statement about canal network growth: Passage mentions canals only as existing routes, no information about rapid expansion → NOT GIVEN.",
+            9: "Costs in iron industry: Paragraph 5 says 'This method was cheaper' → contradicts 'costs rose' → FALSE.",
+            10: "Comparison of Morse vs Cooke/Wheatstone: Passage does not compare reliability → NOT GIVEN.",
+            11: "Economic benefits: Paragraph 8 'improved standard of living for the middle and upper classes, many poor people continued to struggle' → benefits limited → TRUE.",
+            12: "Skilled weavers' fear: Paragraph 8 'feared that unskilled machine operators were robbing them of their livelihood' → TRUE.",
+            13: "Sympathy for Luddites near Huddersfield: No information about local sympathy → NOT GIVEN."
+        };
+        return explanations[questionNum] || "Refer to the relevant part of the passage.";
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        const notesHtml = `
+            <div class="quiz-card">
+                <div class="section-title">📝 Questions 1–7</div>
+                <div class="instruction"><i class="fas fa-pen-alt"></i> Complete the notes. Choose <strong>ONE WORD ONLY</strong> from the passage.</div>
+                <div class="notes-structure">
+                    <h4>Britain’s Industrial Revolution</h4>
+                    <h4>Steam power</h4>
+                    <p>• Newcomen’s steam engine was used in mines to remove water.</p>
+                    <p>• In Watt and Boulton’s steam engine, the movement of the <span class="summary-input"><input type="text" id="note-1" placeholder="1" ${submitted ? 'disabled' : ''} value="${escapeHtml(userAnswers.q1)}"></span> was linked to a gear system.</p>
+                    <p>• A greater supply of <span class="summary-input"><input type="text" id="note-2" placeholder="2" ${submitted ? 'disabled' : ''} value="${escapeHtml(userAnswers.q2)}"></span> was required to power steam engines.</p>
+                    <h4>Textile industry</h4>
+                    <p>• Before the Industrial Revolution, spinners and weavers worked at home and in <span class="summary-input"><input type="text" id="note-3" placeholder="3" ${submitted ? 'disabled' : ''} value="${escapeHtml(userAnswers.q3)}"></span>.</p>
+                    <p>• Not as much <span class="summary-input"><input type="text" id="note-4" placeholder="4" ${submitted ? 'disabled' : ''} value="${escapeHtml(userAnswers.q4)}"></span> was needed to produce cloth once the spinning jenny and power loom were invented.</p>
+                    <h4>Iron industry</h4>
+                    <p>• Smelting of iron ore with coke resulted in material that was better <span class="summary-input"><input type="text" id="note-5" placeholder="5" ${submitted ? 'disabled' : ''} value="${escapeHtml(userAnswers.q5)}"></span>.</p>
+                    <p>• Demand for iron increased with the growth of the <span class="summary-input"><input type="text" id="note-6" placeholder="6" ${submitted ? 'disabled' : ''} value="${escapeHtml(userAnswers.q6)}"></span>.</p>
+                    <h4>Urbanisation</h4>
+                    <p>• The new cities were dirty, crowded and lacked sufficient <span class="summary-input"><input type="text" id="note-7" placeholder="7" ${submitted ? 'disabled' : ''} value="${escapeHtml(userAnswers.q7)}"></span>.</p>
+                </div>
+                <div id="exp-notes-collective" class="explanation-box"></div>
+            </div>
+        `;
+
+        const tfStatements = {
+            8: "Britain’s canal network grew rapidly so that more goods could be transported around the country.",
+            9: "Costs in the iron industry rose when the technique of smelting iron ore with coke was introduced.",
+            10: "Samuel Morse’s communication system was more reliable than that developed by William Cooke and Charles Wheatstone.",
+            11: "The economic benefits of industrialisation were limited to certain sectors of society.",
+            12: "Some skilled weavers believed that the introduction of the new textile machines would lead to job losses.",
+            13: "There was some sympathy among local people for the Luddites who were arrested near Huddersfield."
+        };
+
+        let tfHtml = `<div class="quiz-card"><div class="section-title">🔍 Questions 8–13</div>
+            <div class="instruction"><i class="fas fa-info-circle"></i> TRUE / FALSE / NOT GIVEN<br>TRUE if statement agrees, FALSE if contradicts, NOT GIVEN if no information.</div>`;
+        for (let i = 8; i <= 13; i++) {
+            const selected = userAnswers[`q${i}`] || "";
+            tfHtml += `
+                <div class="truefalse-group" id="tf-group-${i}">
+                    <div class="tf-question"><strong>${i}.</strong> ${tfStatements[i]}</div>
+                    <div class="tf-options">
+                        <label><input type="radio" name="tf${i}" value="TRUE" ${selected === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                        <label><input type="radio" name="tf${i}" value="FALSE" ${selected === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                        <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                    </div>
+                    <div id="exp-tf-${i}" class="explanation-box"></div>
+                </div>`;
+        }
+        tfHtml += `</div>`;
+        const submitButton = `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        container.innerHTML = notesHtml + tfHtml + submitButton;
+
+        if (!submitted) {
+            for (let i = 1; i <= 7; i++) {
+                const inputEl = document.getElementById(`note-${i}`);
+                if (inputEl) inputEl.addEventListener('input', (e) => { userAnswers[`q${i}`] = e.target.value.trim(); });
+            }
+            for (let i = 8; i <= 13; i++) {
+                const radios = document.querySelectorAll(`input[name="tf${i}"]`);
+                radios.forEach(r => r.addEventListener('change', (e) => { if (e.target.checked) userAnswers[`q${i}`] = e.target.value; }));
+            }
+            document.getElementById('submitQuizBtn')?.addEventListener('click', evaluateQuiz);
+        } else evaluateQuiz(true);
+    }
+
+    function evaluateQuiz(skipRecalc = false) {
+        submitted = true;
+        let score = 0;
+        for (let i = 1; i <= 13; i++) if (isAnswerCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        let notesExplHtml = `<strong>📝 Notes (1-7) results:</strong><br>`;
+        for (let i = 1; i <= 7; i++) {
+            const userVal = userAnswers[`q${i}`] || "(blank)";
+            const correctVal = correctAnswers[`q${i}`];
+            const isCor = isAnswerCorrect(`q${i}`, userAnswers[`q${i}`]);
+            notesExplHtml += `<div>${i}. Your: "${userVal}" → ${isCor ? '✓ Correct' : '✗ Incorrect'} (Expected: "${correctVal}")</div>`;
+            notesExplHtml += `<div class="word-detail">💡 ${getExplanation(i, `q${i}`, userVal, correctVal)}</div>`;
+        }
+        const notesExpDiv = document.getElementById('exp-notes-collective');
+        if (notesExpDiv) { notesExpDiv.innerHTML = notesExplHtml; notesExpDiv.classList.add('show'); }
+
+        for (let i = 8; i <= 13; i++) {
+            const expDiv = document.getElementById(`exp-tf-${i}`);
+            if (expDiv) {
+                const userVal = userAnswers[`q${i}`] || "(not selected)";
+                const correctVal = correctAnswers[`q${i}`];
+                const isCor = isAnswerCorrect(`q${i}`, userAnswers[`q${i}`]);
+                expDiv.innerHTML = `<strong>${isCor ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${userVal} | Correct: ${correctVal}<br><br><strong>📖 Explanation:</strong> ${getExplanation(i, `q${i}`, userVal, correctVal)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        document.querySelectorAll('input, button').forEach(el => { if (el.id !== 'resetQuizBtn') el.disabled = true; });
+        const submitBtn = document.getElementById('submitQuizBtn'); if (submitBtn) submitBtn.disabled = true;
+    }
+
+    function resetAll() {
+        submitted = false;
+        userAnswers = { q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"", q8:"", q9:"", q10:"", q11:"", q12:"", q13:"" };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, function(m) { if (m === '&') return '&amp;'; if (m === '<') return '&lt;'; if (m === '>') return '&gt;'; return m; }); }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
